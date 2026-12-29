@@ -1,6 +1,6 @@
-const VERSION = 'agua-v2'; // súbela cada vez que cambies un archivo
+const VERSION = 'agua-v3'; // súbela cada vez que cambies un archivo
 const ARCHIVOS = ['./', 'index.html', 'manifest.json', 'assets/app.css', 'assets/icon-192.png', 'assets/icon-512.png',
-  'js/app.js', 'js/core/db.js', 'js/core/api.js', 'js/core/sync.js', 'js/core/router.js', 'js/modules/config.js', 'js/modules/gestion.js', 'js/modules/socios.js', 'js/modules/tarjeta.js', 'js/core/util.js'];
+  'js/app.js', 'js/core/db.js', 'js/core/api.js', 'js/core/sync.js', 'js/core/router.js', 'js/modules/config.js', 'js/modules/gestion.js', 'js/modules/socios.js', 'js/modules/tarjeta.js', 'js/core/util.js', 'js/core/printer.js', 'js/modules/cobros.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION)
     .then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' }))))

@@ -1,6 +1,7 @@
 import { todos, obtener } from '../core/db.js';
 import { ruta, mostrar } from '../core/router.js';
 import { esc, hoy, nombre, MESES } from '../core/util.js';
+import { verCobro } from './cobros.js';
 import { formulario } from './socios.js';
 
 let actual, anio = hoy().slice(0, 4);
@@ -47,8 +48,10 @@ ruta('tarjeta', 'Tarjeta', async el => {
     <h2>Consumo</h2><ul class="tarjeta">${meses}</ul>
     <h2>Asambleas</h2><ul class="tarjeta">${reverso('ASAMBLEA')}</ul>
     <h2>Trabajos comunitarios</h2><ul class="tarjeta">${reverso('TRABAJO')}</ul>
-    ${s.Estado === 'Inactivo' ? '' : '<button id="reemplazar">Reemplazar titular</button>'}`;
+    ${s.Estado === 'Inactivo' ? '' : '<button class="principal" id="cobrar">Cobrar</button> <button id="reemplazar">Reemplazar titular</button>'}`;
   el.querySelector('input').onchange = e => { anio = e.target.value; mostrar(); };
+  const c = el.querySelector('#cobrar');
+  if (c) c.onclick = () => verCobro(s.uuid);
   const b = el.querySelector('#reemplazar');
   if (b) b.onclick = () => formulario(el, s);
 });

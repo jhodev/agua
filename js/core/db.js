@@ -54,3 +54,14 @@ export function cargarEstado(data) {
     };
   });
 }
+
+// Varias operaciones en una sola transacción: o se guardan todas o ninguna.
+export async function registrarLote(ops) {
+  await tx([...new Set(['cola', ...ops.flatMap(o => o.cambios.map(c => c[0]))])], 'readwrite', s => {
+    ops.forEach(({ uuid, accion, data, cambios }) => {
+      cambios.forEach(([t, v]) => s(t).put(v));
+      s('cola').add({ uuid, accion, data });
+    });
+  });
+  dispatchEvent(new Event('cola'));
+}

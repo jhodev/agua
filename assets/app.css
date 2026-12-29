@@ -16,3 +16,9 @@ button:disabled{opacity:.5}
 [hidden]{display:none!important}
 .error{color:var(--sello);font-weight:600}
 li{margin:.6rem 0}
+.fila{display:block;width:100%;text-align:left;margin:.4rem 0}
+.tarjeta{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr));padding:0;list-style:none;border:1px solid var(--agua);background:#fff;color:var(--tinta)}
+.tarjeta li{margin:0;min-height:4.5rem;padding:.3rem;border:1px solid var(--clara);text-align:center}
+.tarjeta span{display:block;font-size:.8rem}
+.tarjeta .ok span,.tarjeta .debe span,.tarjeta .aviso span{margin-top:.2rem;border:2px solid;border-radius:6px;transform:rotate(-4deg);font-weight:700}
+.ok span{color:#17663a}.debe span{color:var(--sello)}.aviso span{color:#8a5a00}

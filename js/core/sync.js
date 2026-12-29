@@ -41,6 +41,7 @@ export async function sincronizar() {
   ocupado = false;
   await pintar();
   dispatchEvent(new Event('sincronizado'));
+  if (!fallo && (await todos('cola')).some(o => !o.error)) sincronizar();
 }
 
 addEventListener('online', sincronizar);

@@ -68,4 +68,6 @@ ruta('inicio', 'Inicio', async el => {
   });
 });
 
-addEventListener('sincronizado', mostrar);
+addEventListener('sincronizado', () => {
+  if (!document.querySelector('#vista [data-editando]')) mostrar();
+});
